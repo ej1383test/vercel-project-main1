@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Ingest · Edge Collector</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #0a0c12;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .card {
+      max-width: 800px;
+      background: #11151f;
+      border-radius: 2rem;
+      border: 1px solid #2a2f3f;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.6);
+    }
+    .header {
+      background: linear-gradient(135deg, #1f2b3c, #0f131c);
+      padding: 2rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #2dd4bf20;
+      color: #2dd4bf;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+    .header h1 {
+      color: #eef2ff;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    .header p {
+      color: #8b9eb0;
+      margin-top: 0.5rem;
+    }
+    .content {
+      padding: 2rem;
+    }
+    .feature {
+      background: #1a1f2e;
+      border-radius: 1rem;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid #2dd4bf;
+    }
+    .feature h3 {
+      color: #cbd5e6;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    .feature p {
+      color: #7d8cae;
+      font-size: 0.85rem;
+    }
+    .code {
+      background: #0c0f18;
+      padding: 1rem;
+      border-radius: 0.8rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #9ab3d4;
+      margin-top: 1rem;
+    }
+    .footer {
+      background: #0c0f18;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5f6e8c;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="badge">⚡ edge‑native · 20+ regions</div>
+    <h1>Nexus Ingest Node</h1>
+    <p>Global telemetry pipeline with smart origin routing</p>
+  </div>
+  <div class="content">
+    <div class="feature">
+      <h3>📡 Dynamic forwarding layer</h3>
+      <p>Automatically resolves upstream targets via a routing header (X‑Route‑Key). Preserves payload integrity.</p>
+    </div>
+    <div class="feature">
+      <h3>🛡️ Protocol sanitisation</h3>
+      <p>Filters out internal Netlify headers and hop‑by‑hop fields before dispatching.</p>
+    </div>
+    <div class="feature">
+      <h3>📦 Fallback handler</h3>
+      <p>When no route key is provided, serves this documentation with a 200 status.</p>
+    </div>
+    <div class="code">
+      # Send a trace payload<br>
+      curl -X POST https://your-app.netlify.app/v1/ingest<br>
+      &nbsp;&nbsp;-H "X-Route-Key: https://api.internal.com"<br>
+      &nbsp;&nbsp;-d '{"metric":"cpu","value":42}'
+    </div>
+  </div>
+  <div class="footer">
+    Nexus Ingest — Edge Collector v5.0.0-beta
+  </div>
+</div>
+</body>
+</html>
